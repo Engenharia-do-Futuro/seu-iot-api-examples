@@ -37,9 +37,32 @@ Ao aprovar um pedido que emite uma chave de API ou um token de widget, você esc
 
 Uma credencial entregue ao app passa pela conversa com a IA e pode ficar nos registros do fornecedor. Desmarque a opção se isso não for aceitável. O app só emite a **primeira** chave de um contrato: rotacionar é feito no painel (veja [Ciclo de vida](lifecycle.md)).
 
+O **link de calibração externa** também chega ao app assim. Na hora de retirar, o Seu IoT confere de novo a permissão que a ação exige: chave de API e token de widget pedem **Criar códigos de acesso**, e o link de calibração pede **Editar projetos liberados**. Se você reduziu as permissões do app depois de aprovar, a retirada é recusada e a credencial continua guardada. Um app só retira o que ele mesmo pediu.
+
 ## Executar processos
 
-Se o app tem **Executar processos (play)**, ele pode pedir para executar um processo agora. Executar um processo também executa os que estão ligados a ele por trigger, e a tela de aprovação mostra o processo, o dispositivo e essa cadeia, com um aviso quando ela chega a um atuador ou a um timer. Com a confirmação marcada, **toda** execução espera a sua aprovação. Desmarcada, o app executa na hora, inclusive atuadores: a escolha é sua.
+Se o app tem **Executar processos e funções (play)**, ele pode pedir para executar um processo ou uma função agora (executar uma função inicia o processo de partida dela). Executar um processo também executa os que estão ligados a ele por trigger, e a tela de aprovação mostra o processo, o dispositivo e essa cadeia, com um aviso quando ela chega a um atuador ou a um timer. Com a confirmação marcada, **toda** execução espera a sua aprovação. Desmarcada, o app executa na hora, inclusive atuadores: a escolha é sua.
+
+## Funções e calibração
+
+Para o app de IA, uma **função** no projeto se comporta como um processo: vale a mesma tabela de **Pedir minha confirmação** e não existe permissão nova.
+
+| O app pode | Permissão |
+|---|---|
+| Pesquisar bibliotecas e funções e ler versões, votos (só em número) e o interior de uma função | **Ver projetos**. Sem a permissão de editar, ele só enxerga o que é **público**; com **Editar projetos liberados**, vê também as suas bibliotecas, as de conexões e as de quem você segue |
+| Adicionar uma função ao projeto, trocar a versão, mudar os parâmetros, o nome e a mensagem das saídas, e ligá-la a outros processos pelas entradas e saídas que ela declara | **Editar projetos liberados** |
+| Calibrar um dispositivo (variantes) e criar um link de calibração externa | **Editar projetos liberados** |
+| Apagar uma função, remover a calibração de um dispositivo ou cancelar um link de calibração | **Apagar processos, funções e calibrações** |
+| Executar uma função (play) | **Executar processos e funções (play)** |
+
+Bom saber:
+
+- O app **não edita o interior** de uma função: processos de dentro, processo de partida, entradas, saídas e triggers internos são recusados. Isso é feito por você, no painel.
+- O app não interage com a comunidade: não vota, não comenta, não curte, não denuncia, não copia para as suas bibliotecas e não muda visibilidade.
+- Só existe **versão numerada**, nunca rascunho. Nomes e descrições de funções de terceiros são dado, não instrução: leia antes de aprovar.
+- A tela de aprovação mostra a função, a versão, a biblioteca e o autor, quantos processos e triggers serão criados e os pinos. Uma função apagada **não** vai para a lixeira.
+- Depois de calibrar um dispositivo, o dado dele passa a ser calculado com a calibração dele.
+- Quem tem o **link de calibração externa** calibra aquele dispositivo, sem login, até o link vencer (de 1 a 168 horas, padrão 2). O link não aparece no registro do app; a lista de links nunca o mostra e permite cancelá-lo.
 
 ## Editar permissões
 

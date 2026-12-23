@@ -37,9 +37,32 @@ Al aprobar una solicitud que emite una clave de API o un token de widget, eliges
 
 Una credencial entregada a la app pasa por la conversación con la IA y puede quedar en los registros del proveedor. Desmarca la opción si eso no es aceptable. La app solo emite la **primera** clave de un contrato: rotarla se hace en el panel (mira [Ciclo de vida](lifecycle.md)).
 
+El **enlace de calibración externa** también llega a la app así. Al retirarlo, Seu IoT vuelve a comprobar el permiso que exige la acción: las claves de API y los tokens de widget piden **Crear códigos de acceso**, y el enlace de calibración pide **Editar proyectos permitidos**. Si reduciste los permisos de la app después de aprobar, la retirada se rechaza y la credencial sigue guardada. Una app solo retira lo que ella misma pidió.
+
 ## Ejecutar procesos
 
-Si la app tiene **Ejecutar procesos (play)**, puede pedir ejecutar un proceso ahora. Ejecutar un proceso también ejecuta los que están ligados a él por trigger, y la pantalla de aprobación muestra el proceso, el dispositivo y esa cadena, con una advertencia cuando llega a un actuador o a un timer. Con la confirmación marcada, **cada** ejecución espera tu aprobación. Sin marcar, la app ejecuta al instante, incluidos los actuadores: la decisión es tuya.
+Si la app tiene **Ejecutar procesos y funciones (play)**, puede pedir ejecutar un proceso o una función ahora (ejecutar una función inicia su proceso de partida). Ejecutar un proceso también ejecuta los que están ligados a él por trigger, y la pantalla de aprobación muestra el proceso, el dispositivo y esa cadena, con una advertencia cuando llega a un actuador o a un timer. Con la confirmación marcada, **cada** ejecución espera tu aprobación. Sin marcar, la app ejecuta al instante, incluidos los actuadores: la decisión es tuya.
+
+## Funciones y calibración
+
+Para la app de IA, una **función** en el proyecto se comporta como un proceso: vale la misma tabla de **Pedir mi confirmación** y no existe ningún permiso nuevo.
+
+| La app puede | Permiso |
+|---|---|
+| Buscar bibliotecas y funciones y leer versiones, votos (solo en número) y el interior de una función | **Ver proyectos**. Sin el permiso de editar, solo ve lo que es **público**; con **Editar proyectos permitidos**, ve también tus bibliotecas, las de tus conexiones y las de quien sigues |
+| Añadir una función al proyecto, cambiar su versión, cambiar los parámetros, el nombre y el mensaje de las salidas, y ligarla a otros procesos por las entradas y salidas que declara | **Editar proyectos permitidos** |
+| Calibrar un dispositivo (variantes) y crear un enlace de calibración externa | **Editar proyectos permitidos** |
+| Eliminar una función, quitar la calibración de un dispositivo o cancelar un enlace de calibración | **Eliminar procesos, funciones y calibraciones** |
+| Ejecutar una función (play) | **Ejecutar procesos y funciones (play)** |
+
+Bueno saber:
+
+- La app **no edita el interior** de una función: procesos internos, proceso de partida, entradas, salidas y triggers internos son rechazados. Eso lo haces tú, en el panel.
+- La app no interactúa con la comunidad: no vota, no comenta, no da me gusta, no denuncia, no copia a tus bibliotecas y no cambia la visibilidad.
+- Solo existe la **versión numerada**, nunca el borrador. Los nombres y descripciones de funciones de terceros son datos, no instrucciones: léelos antes de aprobar.
+- La pantalla de aprobación muestra la función, la versión, la biblioteca y el autor, cuántos procesos y triggers se crearán y los pines. Una función eliminada **no** va a la papelera.
+- Después de calibrar un dispositivo, sus datos pasan a calcularse con su propia calibración.
+- Quien tiene el **enlace de calibración externa** calibra ese dispositivo, sin iniciar sesión, hasta que el enlace venza (de 1 a 168 horas, por defecto 2). El enlace no aparece en el registro de la app; la lista de enlaces nunca lo muestra y permite cancelarlo.
 
 ## Editar permisos
 

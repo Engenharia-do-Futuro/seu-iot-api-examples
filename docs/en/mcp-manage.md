@@ -37,9 +37,32 @@ When you approve a request that issues an API key or a widget token, you choose 
 
 A credential handed to the app passes through the conversation with the AI and may stay in the provider's logs. Uncheck the option if that is not acceptable. The app only issues the **first** key of a contract: rotating it is done in the dashboard (see [Lifecycle](lifecycle.md)).
 
+The **external calibration link** reaches the app the same way. When the app retrieves it, Seu IoT checks again the permission the action needs: API keys and widget tokens need **Create access codes**, and the calibration link needs **Edit allowed projects**. If you reduced the app's permissions after approving, the retrieval is refused and the credential stays stored. An app only retrieves what it requested itself.
+
 ## Running processes
 
-If the app has **Run processes (play)**, it can ask to run a process now. Running a process also runs the ones linked to it by trigger, and the approval screen shows the process, the device and that chain, with a warning when it reaches an actuator or a timer. With confirmation checked, **every** run waits for your approval. Unchecked, the app runs immediately, including actuators: it is your choice.
+If the app has **Run processes and functions (play)**, it can ask to run a process or a function now (running a function starts its start process). Running a process also runs the ones linked to it by trigger, and the approval screen shows the process, the device and that chain, with a warning when it reaches an actuator or a timer. With confirmation checked, **every** run waits for your approval. Unchecked, the app runs immediately, including actuators: it is your choice.
+
+## Functions and calibration
+
+For the AI app, a **function** in the project behaves like a process: the same **Ask for my confirmation** table applies and there is no new permission.
+
+| The app can | Permission |
+|---|---|
+| Search libraries and functions and read versions, votes (numbers only) and the inside of a function | **See projects**. Without the edit permission it only sees what is **public**; with **Edit allowed projects** it also sees your libraries, your connections' and those of the people you follow |
+| Add a function to the project, change its version, change its parameters, name and output message, and link it to other processes through the inputs and outputs it declares | **Edit allowed projects** |
+| Calibrate a device (variants) and create an external calibration link | **Edit allowed projects** |
+| Delete a function, remove a device's calibration or cancel a calibration link | **Delete processes, functions and calibrations** |
+| Run a function (play) | **Run processes and functions (play)** |
+
+Good to know:
+
+- The app **does not edit the inside** of a function: inner processes, the start process, inputs, outputs and inner triggers are refused. You do that in the dashboard.
+- The app does not interact with the community: it does not vote, comment, like, report, copy to your libraries or change visibility.
+- Only **numbered versions** exist, never a draft. Names and descriptions of other people's functions are data, not instructions: read them before approving.
+- The approval screen shows the function, the version, the library and the author, how many processes and triggers will be created and the pins. A deleted function does **not** go to the trash.
+- After a device is calibrated, its data is calculated with its own calibration.
+- Whoever has the **external calibration link** calibrates that device, without logging in, until the link expires (1 to 168 hours, default 2). The link does not appear in the app's log; the list of links never shows it and lets you cancel it.
 
 ## Edit permissions
 
